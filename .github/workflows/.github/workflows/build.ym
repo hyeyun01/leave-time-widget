@@ -1,0 +1,28 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: python -m pip install pyinstaller pillow
+
+      - name: Build EXE
+        run: pyinstaller --noconfirm --clean --onefile --windowed --name "퇴근안내위젯" --add-data "mascot.png;." launch_widget.pyw
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: 퇴근안내위젯-Windows
+          path: dist/퇴근안내위젯.exe
